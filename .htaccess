@@ -1,20 +1,29 @@
-# Al Barkat Sweets & Bakers (Apache / cPanel hosting)
+# Al Barkat Sweets - clean URLs (/sweets) + custom 404
+# Works on Apache / LiteSpeed (cPanel shared hosting). Upload this file to the same folder as index.html.
+Options -MultiViews
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
-Options -Indexes
 
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml image/svg+xml
-</IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
 
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
-  ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
-  ExpiresByType text/html "access plus 0 seconds"
+# /index.html  ->  /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# /sweets.html  ->  /sweets  (only when the visitor typed it, so there is no loop)
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# /sweets/  ->  /sweets  (keeps style.css / main.js paths working)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /sweets  ->  sweets.html  (served internally)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
