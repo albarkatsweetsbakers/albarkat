@@ -200,7 +200,7 @@ p{text-wrap:pretty}
 /* footer */
 .site-footer{background:var(--forest-deep);color:var(--ivory);padding-block:clamp(48px,7vw,80px) 28px;border-top:1px solid var(--line-gold)}
 .foot{display:grid;gap:36px}
-.foot__brand img{width:150px;margin-bottom:14px}
+.foot__brand img{width:220px;margin-bottom:14px}
 .foot__brand p{font:italic 500 1.4rem/1.3 var(--serif);color:var(--gold)}
 .foot h2{font:700 .8125rem/1 var(--sans);letter-spacing:.06em;color:var(--gold);margin-bottom:10px}
 .foot li a{display:inline-flex;align-items:center;min-height:44px;color:#F3E6D8;transition:color .2s}
