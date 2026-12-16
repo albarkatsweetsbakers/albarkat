@@ -296,7 +296,7 @@ p{text-wrap:pretty}
 
 /* Heritage hero: full uncropped photo, logo layered on top so it stays sharp. */
 .heritage{background:#2B140E;overflow:hidden}
-.heritage__stage{position:relative;margin-inline:auto;width:min(100%,max(760px,calc((100vh - 90px)*1.5475)))}
+.heritage__stage{position:relative;margin-inline:auto;width:min(100%,max(760px,calc((100vh - 118px)*1.5475)))}
 .heritage__img{display:block;width:100%;height:auto}
 .heritage__brand{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:36%;display:flex;flex-direction:column;align-items:center;isolation:isolate}
 .heritage__brand::before{content:"";position:absolute;inset:-10% -24% -6%;z-index:-1;background:radial-gradient(closest-side,rgba(48,22,10,.86) 45%,rgba(48,22,10,0))}
