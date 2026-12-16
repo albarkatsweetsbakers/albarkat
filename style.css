@@ -104,10 +104,10 @@ p{text-wrap:pretty}
 
 /* brand intro / split */
 .split{display:grid;gap:40px;align-items:center}
-.split__art{width:min(100%,400px);margin-inline:auto;position:relative}
-.split__art::before{content:"";position:absolute;inset:0;border:1px solid var(--gold-ink);opacity:.5;border-bottom:0;border-radius:999px 999px 0 0;transform:translate(-12px,-12px)}
-.split__arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden}
-.split__arch img{width:100%;height:100%;object-fit:cover}
+.split__art{--gap:clamp(10px,3vw,14px);position:relative;width:min(100%,428px);margin-inline:auto;padding:var(--gap) var(--gap) 0}
+.split__art::before{content:"";position:absolute;inset:0;border:1px solid var(--gold-ink);border-bottom:0;border-radius:999px 999px 0 0;opacity:.5;pointer-events:none}
+.split__arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;isolation:isolate}
+.split__arch img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .split__text h2{margin-bottom:18px}
 .split__text p+p{margin-top:14px}
 .split__text p{max-width:34rem}
