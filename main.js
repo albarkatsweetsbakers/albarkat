@@ -32,7 +32,7 @@
     window.addEventListener("scroll", function () {
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }, { passive: true });
-    update();
+    window.requestAnimationFrame(update);
   }
 
   var items = document.querySelectorAll(".reveal");
